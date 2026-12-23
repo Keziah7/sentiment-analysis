@@ -1,65 +1,102 @@
-# Sentiment Analysis Using Python
+# Sentiment Analysis Project
+
+A Python-based sentiment analysis project that analyses text messages and classifies them as **Positive, Negative, or Neutral** using Natural Language Processing (NLP).
+
+The project supports built-in sample data, CSV file uploads, and optional data collection through the X API.
 
 ## Project Overview
 
-This project analyses tweets based on selected keywords and classifies their sentiment as positive, negative or neutral.
+This project demonstrates how Python can be used to collect, clean, process, analyse, and visualise text data.
 
-It uses Python-based text processing and sentiment analysis techniques to examine public opinions expressed in tweets.
+It uses the VADER sentiment analysis model to calculate sentiment scores and classify messages based on their overall sentiment.
 
-## Tools and Libraries
+## Features
+
+- **Built-in Sample Data:** Analyse sample messages without uploading a dataset.
+- **CSV File Upload:** Upload your own CSV dataset and analyse its text.
+- **X API Integration (Optional):** Collect recent public posts based on a keyword or topic.
+- **Text Preprocessing:** Clean text by removing URLs, mentions, hashtags, and unnecessary characters.
+- **Sentiment Classification:** Classify messages as Positive, Negative, or Neutral.
+- **Sentiment Scoring:** Calculate positive, neutral, negative, and compound sentiment scores.
+- **Data Visualisation:** Generate bar charts and pie charts showing sentiment distribution.
+- **CSV Export:** Download the analysed results for further exploration.
+
+## Technologies Used
 
 - Python
 - Pandas
-- NumPy
-- Tweepy
-- TextBlob
-- NLTK (VADER)
 - Matplotlib
-- WordCloud
-- Scikit-learn
-
-## Project Workflow
-
-### 1. Data Collection
-- Collect tweets using the Tweepy library based on a selected keyword.
-- Retrieve tweet text for further analysis.
-
-### 2. Data Cleaning and Preprocessing
-- Remove retweet indicators, usernames, URLs and punctuation.
-- Convert text to lowercase.
-- Prepare tweet text for sentiment analysis.
-
-### 3. Sentiment Analysis
-- Apply TextBlob to calculate sentiment polarity and subjectivity.
-- Use NLTK VADER to calculate positive, negative, neutral and compound sentiment scores.
-- Classify tweets into positive, negative and neutral categories.
-
-### 4. Data Analysis and Visualisation
-- Calculate sentiment distributions.
-- Organise tweets into sentiment categories.
-- Visualise sentiment results using Matplotlib.
-
-## Key Skills Demonstrated
-
-- Python programming
-- API-based data collection
-- Data cleaning and preprocessing
-- Text analysis
-- Data transformation
-- Sentiment classification
-- Exploratory data analysis
-- Data visualisation
-
-## Limitations
-
-The project uses lexicon-based sentiment analysis methods. These methods may not fully capture sarcasm, context or complex expressions. The availability of tweet data also depends on Twitter/X API access and permissions.
+- NLTK
+- VADER Sentiment Analysis
+- Tweepy
+- Google Colab
 
 ## How to Run the Project
 
-Install the required libraries:
+1. Open the `final.ipynb` notebook in Google Colab.
+2. Run the notebook cells.
+3. Select one of the available data sources:
+   - Option 1: Use built-in sample messages.
+   - Option 2: Upload a CSV file.
+   - Option 3: Collect recent public posts using the X API.
+4. Allow the program to process and analyse the data.
+5. View the sentiment classifications, scores, and visualisations.
+6. Download the resulting CSV file.
 
-`pip install pandas numpy tweepy textblob nltk matplotlib wordcloud scikit-learn`
+## CSV File Requirements
 
-Open `final.ipynb` in Jupyter Notebook or Google Colab.
+To use your own dataset, upload a CSV file containing a text column.
 
-Twitter/X API credentials must be configured securely using environment variables before running the data collection section. Do not store API keys or access tokens directly in the notebook or repository.
+The program recognises the following column names:
+
+- `text`
+- `tweet`
+- `tweets`
+- `message`
+- `content`
+
+## X API Integration
+
+The X API integration is optional.
+
+To use this feature, you need:
+- An X Developer account.
+- An application with an API Bearer Token.
+- Sufficient API access and credits to make requests.
+
+The Bearer Token is entered securely when running the program and is not intended to be stored in the source code.
+
+If X API access is unavailable, the built-in sample data and CSV upload options remain available.
+
+## Project Output
+
+The project generates:
+
+- Individual sentiment classifications.
+- Positive, neutral, negative, and compound sentiment scores.
+- A sentiment summary showing the number and percentage of messages in each category.
+- Bar chart showing sentiment counts.
+- Pie chart showing sentiment distribution.
+- An exported CSV file named `sentiment_analysis_results.csv`.
+
+## Limitations
+
+- VADER is a lexicon-based sentiment analysis tool and may misinterpret sarcasm, context, slang, and ambiguous expressions.
+- Sentiment classifications are estimates and should not be treated as definitive interpretations of human opinions.
+- The current text-cleaning approach is primarily designed for English-language text.
+- X API data collection depends on the user's API access and available usage credits.
+
+## Repository Structure
+
+```text
+sentiment-analysis/
+│
+├── final.ipynb
+└── README.md
+```
+
+## Author
+
+**Keziah Ongangi**
+
+GitHub: [@Keziah7](https://github.com/Keziah7)
